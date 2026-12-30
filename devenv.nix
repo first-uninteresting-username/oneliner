@@ -11,6 +11,11 @@
     stack.enable = false;
   };
 
+  scripts = {
+    # I don't want to give claude repository context in order for me to learn better
+    cclaude.exec = "cd ~/Agents && claude";
+  };
+
   git-hooks.hooks = {
     check-added-large-files.enable = true;
     check-merge-conflicts.enable = true;

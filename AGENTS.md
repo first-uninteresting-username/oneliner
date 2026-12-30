@@ -2,14 +2,6 @@
 
 ## Keep this file up to date
 
-This file started as a generic template. It does not yet describe this
-specific project.
-
-- If the sections below are still generic (for example, there is no
-  "Repository context" section that names the real language, layout, and
-  checks), ask the user early in the session whether you should update this
-  file to suit the project. Propose concrete additions; do not rewrite it
-  without their approval.
 - When you learn something durable about the project (its layout, build and
   test commands, conventions, or generated files that should not be edited
   by hand), suggest adding it here.
@@ -44,6 +36,16 @@ or docstrings, never in executable code.
 
 ## Repository context
 
+- `oneliner` is a Haskell executable built with Cabal (not Stack). It is a
+  fresh `cabal init` scaffold; its purpose is not documented yet.
+- `oneliner.cabal` is the package manifest: dependencies go in
+  `build-depends`, new modules in `other-modules`. The language is `GHC2024`,
+  with `-Wall` enabled.
+- `app/Main.hs` is the entry point. There is no library or test suite yet.
+- Inside the devenv shell: `cabal build` compiles, `cabal run` runs, and
+  `cabal repl` opens GHCi.
+- Git hooks format and lint Haskell with `fourmolu` and `hlint`, `.cabal`
+  files with `cabal-fmt`, and Nix files with `alejandra`.
 - `.agents/skills/` holds project skills; `.claude/skills` is a symlink to it
   so Claude Code finds the same skills.
 - `devenv.nix` configures the development environment and Git hooks. Enter it
