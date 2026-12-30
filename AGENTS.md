@@ -36,12 +36,16 @@ or docstrings, never in executable code.
 
 ## Repository context
 
-- `oneliner` is a Haskell executable built with Cabal (not Stack). It is a
-  fresh `cabal init` scaffold; its purpose is not documented yet.
+- `oneliner` formats a POSIX shell script as one line. It is a Haskell
+  executable built with Cabal (not Stack).
 - `oneliner.cabal` is the package manifest: dependencies go in
   `build-depends`, new modules in `other-modules`. The language is `GHC2024`,
   with `-Wall` enabled.
-- `app/Main.hs` is the entry point. There is no library or test suite yet.
+- `app/Main.hs` is the command line, and `src/Oneliner.hs` the formatter. It
+  parses with the ShellCheck library, prints commands from the syntax tree and
+  copies words from the source.
+- `test/Main.hs` (`cabal test`) runs scripts before and after formatting in each
+  installed POSIX shell and compares the results.
 - Inside the devenv shell: `cabal build` compiles, `cabal run` runs, and
   `cabal repl` opens GHCi.
 - Git hooks format and lint Haskell with `fourmolu` and `hlint`, `.cabal`

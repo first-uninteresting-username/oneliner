@@ -2,6 +2,8 @@
   packages = [
     pkgs.haskellPackages.hoogle
     pkgs.ghcid
+    # The tests compare scripts in every POSIX shell they can find.
+    pkgs.dash
   ];
 
   languages.haskell = {

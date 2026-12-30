@@ -24,7 +24,7 @@ name:            oneliner
 version:         0.1.0.0
 
 -- A short (one-line) description of the package.
--- synopsis:
+synopsis:        Format a POSIX shell script as a single line
 
 -- A longer description of the package.
 -- description:
@@ -55,6 +55,18 @@ extra-doc-files: CHANGELOG.md
 common warnings
   ghc-options: -Wall
 
+library
+  import:           warnings
+  exposed-modules:  Oneliner
+  build-depends:
+    , array       ^>=0.5.8
+    , base        ^>=4.21.3.0
+    , containers  ^>=0.7
+    , ShellCheck  ^>=0.11.0
+
+  hs-source-dirs:   src
+  default-language: GHC2024
+
 executable oneliner
   -- Import common warning flags.
   import:           warnings
@@ -69,10 +81,25 @@ executable oneliner
   -- other-extensions:
 
   -- Other library packages from which modules are imported.
-  build-depends:    base ^>=4.21.3.0
+  build-depends:
+    , base      ^>=4.21.3.0
+    , oneliner
 
   -- Directories containing source files.
   hs-source-dirs:   app
 
   -- Base language which the package is written in.
+  default-language: GHC2024
+
+test-suite oneliner-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  main-is:          Main.hs
+  build-depends:
+    , base       ^>=4.21.3.0
+    , directory  ^>=1.3.10
+    , oneliner
+    , process    ^>=1.6.30
+
+  hs-source-dirs:   test
   default-language: GHC2024
