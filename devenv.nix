@@ -1,5 +1,15 @@
 {pkgs, ...}: {
-  packages = [pkgs.git];
+  packages = [
+    pkgs.haskellPackages.hoogle
+    pkgs.ghcid
+  ];
+
+  languages.haskell = {
+    enable = true;
+    package = pkgs.haskellPackages.ghcWithPackages (ps: [ps.ShellCheck]);
+    lsp.package = pkgs.haskellPackages.haskell-language-server;
+    stack.enable = false;
+  };
 
   git-hooks.hooks = {
     check-added-large-files.enable = true;
@@ -17,5 +27,8 @@
     check-json.enable = true;
     check-yaml.enable = true;
     alejandra.enable = true;
+    fourmolu.enable = true;
+    hlint.enable = true;
+    cabal-fmt.enable = true;
   };
 }
